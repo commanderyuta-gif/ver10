@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="4">
+<title>参加者 {{ pid }}</title>
+</head>
+<body>
+
+<h2>参加者 {{ pid }}</h2>
+
+<p>試行回数：{{ trial_count }}</p>
+<p>結果：{{ result }}</p>
+<p>{{ info }}</p>
+
+<h3>現在の選択</h3>
+<p>{{ choice }}</p>
+
+{% if started %}
+<form method="post" action="/submit/{{ pid }}">
+{% for i in range(1,6) %}
+<button name="value" value="{{ i }}">{{ i }}</button>
+{% endfor %}
+</form>
+{% else %}
+<p>実験開始待ち</p>
+{% endif %}
+
+<h3>あなたの入力履歴</h3>
+<ul>
+{% for h in history %}
+<li>{{ h }}</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>

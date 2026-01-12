@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="4">
+<title>管理者</title>
+</head>
+<body>
+
+<h2>管理者ページ</h2>
+
+<p>試行回数：{{ trial_count }}</p>
+<p>結果：{{ result }}</p>
+<p>{{ info }}</p>
+
+<h3>参加者入力状況</h3>
+<ul>
+{% for pid, val in participants.items() %}
+<li>参加者{{ pid }}：{% if val %}✔{% else %}未入力{% endif %}</li>
+{% endfor %}
+</ul>
+
+<form method="post" action="/start">
+<button>実験開始</button>
+</form>
+
+<form method="post" action="/compare">
+<button>比較</button>
+</form>
+
+<form method="post" action="/reset_inputs">
+<button>入力・履歴リセット</button>
+</form>
+
+<h3>通知モード</h3>
+<p>
+現在：
+{% if mode == "A" %}
+A（被っている数字）
+{% else %}
+B（被っているID）
+{% endif %}
+</p>
+
+<form method="post" action="/toggle_mode">
+<button>通知モード切替</button>
+</form>
+
+</body>
+</html>
